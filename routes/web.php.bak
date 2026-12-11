@@ -1,0 +1,18 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FieldController;
+use App\Http\Controllers\Admin\ScheduleController;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+Route::get('/admin/dashboard', [DashboardController::class, 'index'])
+    ->name('admin.dashboard');
+
+Route::resource('admin/fields', FieldController::class)
+    ->names('admin.fields');
+
+Route::resource('admin/schedules', ScheduleController::class)
+    ->names('admin.schedules');
